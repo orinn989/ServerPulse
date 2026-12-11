@@ -1,0 +1,24 @@
+sampling:
+  period-seconds: 5
+  tick-spike-ms: 50.0
+storage:
+  queue-capacity: 1024
+  retention-days: 14
+incidents:
+  mspt-open: 50.0
+  mspt-close: 40.0
+  heap-open-percent: 90.0
+  heap-close-percent: 80.0
+  ping-open-ms: 250.0
+  ping-close-ms: 180.0
+  open-samples: 3
+  close-samples: 3
+discord:
+  enabled: false
+  webhook-environment-variable: SERVERPULSE_DISCORD_WEBHOOK
+  queue-capacity: 32
+cloud:
+  enabled: false
+  server-id: ''
+diagnostics:
+  jfr-enabled: false

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ServerPulse · Server monitoring</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap"><strong>ServerPulse</strong><span>Server monitoring</span></div></header>
+  <main class="wrap">
+    <section id="login" class="panel">
+      <h1>Connect to your workspace</h1>
+      <p>Enter an operator token to view your servers and incident history.</p>
+      <form id="connect">
+        <label for="token">Operator token</label>
+        <div class="control-row">
+          <input id="token" required type="password" autocomplete="off" spellcheck="false">
+          <button>Connect</button>
+        </div>
+      </form>
+    </section>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section id="dashboard" hidden>
+      <div class="toolbar">
+        <div><label for="server">Server</label><select id="server"></select></div>
+        <div><label for="compare">Compare with</label><select id="compare"></select></div>
+        <button id="refresh">Refresh</button><button id="signout" class="secondary">Sign out</button>
+      </div>
+      <div class="metrics">
+        <div class="panel"><span class="dim">TPS</span><strong id="tps">—</strong></div>
+        <div class="panel"><span class="dim">MSPT</span><strong id="mspt">—</strong></div>
+        <div class="panel"><span class="dim">Heap</span><strong id="heap">—</strong></div>
+        <div class="panel"><span class="dim">Players</span><strong id="players">—</strong></div>
+      </div>
+      <section class="panel">
+        <div class="section-head"><h2>Tick history</h2><button class="secondary" id="older">Load older</button></div>
+        <canvas id="chart" height="230" role="img" aria-label="MSPT over time for the selected servers"></canvas>
+        <div id="legend" class="dim"></div>
+      </section>
+      <section class="panel">
+        <h2>Incidents</h2>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Signal</th><th>Opened</th><th>Open value</th><th>Status</th></tr></thead>
+          <tbody id="incidents"></tbody>
+        </table></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

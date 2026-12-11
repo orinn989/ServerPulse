@@ -9,18 +9,31 @@ last_updated: 2026-12-11
 
 # Current Status
 
-## Repository audit on 2026-12-11
+## 0.2.0 preview implementation
 
-The selected Windows project directory began empty. GitHub reported an empty repository with main as the default branch. This documentation establishes the initial project baseline.
+The repository contains Java 21 source, a Gradle Wrapper, Paper plugin metadata, and a default configuration.
 
-| Area inspected | Status | Evidence |
+| Area | Status | Evidence |
 | --- | --- | --- |
-| Gradle, wrapper, Java packages, plugin.yml and configuration | Not implemented | No files present at audit |
-| Commands, metric collectors and schedulers | Not implemented | No plugin source present |
-| Storage, integrations, watchdog and dashboard | Not implemented | No modules present |
-| Tests and build | Not implemented | No test suite or executable build present |
-| Paper and Folia support | Needs validation | No runnable artifact or compatibility matrix results |
-| Packet loss and post-exit crash detection | Blocked by technical limitations | Require dedicated measurements and an external process observer |
-| Existing bugs and refactoring | Unassessed | No production source or runtime evidence available |
+| Tick and JVM metrics | Implemented in preview | Paper TPS windows, average MSPT, player count and tick spikes, process uptime/CPU, heap/non-heap, cumulative GC and usable disk |
+| Network | Implemented in preview | Sampled ping p50/p95, coverage and age, denied logins, selected disconnect reasons and latency threshold incidents |
+| World metrics | Partial coverage | Event-observed chunk, living entity, mob, item and villager counts per world. Dynamic Folia-region totals and startup world census remain open |
+| Plugin faults and diagnosis | Partial coverage | Up to 120 attributable Paper exceptions per minute, hashed signatures, correlated incidents, prior baseline, Spark references and optional JFR summaries. Arbitrary plugin method timing and classloader attribution remain open |
+| History | Implemented in preview | SQLite WAL, migrations, atomic backup and CSV export, retention, hysteresis and persisted open incident state |
+| Discord | Implemented in preview | Optional best-effort onset and recovery alerts, bounded queue and Retry-After. Live webhook validation remains open |
+| Watchdog | Implemented in preview | External heartbeat, process identity and recovery tracking, with a supervisor-managed restart runbook. Failure before first plugin readiness needs supervisor evidence |
+| Cloud and dashboard | Implemented in preview | PostgreSQL ingest, tenant isolation, 90-day scoped credentials and audit, paginated dashboard data, comparison charts and durable local outbox |
+| Paper 1.21.11 and 26.3 | Separate validation targets | Sources compiled against Paper 1.21.11 and the API extracted from Paper 26.3 build 263. Paper 26.3 recognized the plugin before stopping at the Minecraft EULA prompt |
+| Folia | Needs validation | Scheduler-aware collection paths and a separate QA artifact. The standard plugin descriptor does not advertise Folia support |
+| Packet-loss and deeper instrumentation | Research | Documented source and validation requirements in [Research Findings](RESEARCH_FINDINGS.md) |
 
-The audit cannot establish runtime bugs, API compatibility, release history, or actual overhead. Track design risks in [Technical Debt](TECHNICAL_DEBT.md) and use [Development Tasks](DEVELOPMENT_TASKS.md) as the execution backlog.
+Run [Testing Strategy](TESTING_STRATEGY.md) before declaring platform compatibility or measured overhead targets. See [Development Tasks](DEVELOPMENT_TASKS.md) for remaining gates.
+
+## Verification in the development environment
+
+- Gradle build with Java 21. All 13 tests passed, including SQLite migration and snapshot restore, a simulated Discord rate limit, cloud outbox replay and the PostgreSQL integration.
+- PostgreSQL 17.11, disposable loopback cluster. Verified tenant isolation with overlapping server IDs, idempotent replay, out-of-order incident events, credential rotation and revocation, and audit output.
+- Packaged Cloud API and dashboard. Verified the dashboard and static assets respond, operator and machine scopes differ, the time-series cursor paginates, and rotated keys cannot ingest.
+- Packaged watchdog. Tracked a synthetic JVM PID, observed forced exit and recovered to a replacement generation.
+- JFR. Started and completed a 30-second capture using Java 21 and verified that an overlapping capture was refused.
+- Normal and Folia QA artifacts. Checked that only the QA artifact advertises Folia.

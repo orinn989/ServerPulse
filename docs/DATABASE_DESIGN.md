@@ -9,7 +9,17 @@ last_updated: 2026-12-11
 
 # Database Design
 
-## Proposed schema
+## 0.2.0 local schema
+
+SQLite schema version 4 retains `samples`, `faults` and `incidents` from version 1. It adds `network_samples` and `world_samples` (version 2), a durable `cloud_outbox` (version 3) and `spark_evidence` (version 4). Unsupported observations remain nullable, with `-1` used for unavailable tick spike counts. Opening and closing values remain on the incident independently of sample retention.
+
+A worker writes transactions from a bounded queue. After restarting, an open incident retains its ID and begins a fresh recovery window. Retention removes old observations, closed incidents and expired Spark references in bounded batches. Backlogged JVM values reflect the time captured by the worker. Discord delivery begins after commit; optional cloud delivery uses a separate persistent outbox.
+
+## 0.2.0 cloud schema
+
+The PostgreSQL service creates `sp_servers`, `sp_keys`, `sp_samples`, `sp_incidents` and `sp_audit`. Server-related records use tenant and server ID as the data boundary. Retry-safe writes use an event ID within that boundary. The credential table stores token hashes and scope, with expiration and revocation timestamps. Cloud ingest begins after the local transaction commits. See [Operations](OPERATIONS.md) for retention and credential rotation.
+
+## Proposed multi-server schema
 
 Use schema versioned migrations and stable event IDs. Store UTC epoch milliseconds as INTEGER in SQLite. Use PostgreSQL uuid, timestamptz, bigint and jsonb where applicable. Each PostgreSQL key and relationship is scoped by tenant_id. SQLite uses text IDs, integer times, real values, and text JSON with validation at ingestion.
 

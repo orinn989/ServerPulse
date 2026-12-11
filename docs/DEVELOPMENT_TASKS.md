@@ -34,7 +34,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-CORE-001 — Create a reproducible Java 21 plugin build
   - Priority: P0
-  - Status: TODO
+  - Status: REVIEW
   - Module: Core
   - Description: Create a reproducible Java 21 plugin build.
   - Technical implementation: Initialize Kotlin DSL and Gradle wrapper, pin an approved Paper API, add plugin metadata and a start/stop entry point.
@@ -46,7 +46,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-FOLIA-001 — Add scheduler ownership contracts
   - Priority: P0
-  - Status: TODO
+  - Status: REVIEW
   - Module: Platform
   - Description: Add scheduler ownership contracts.
   - Technical implementation: Expose global, region, entity and async scheduling with cancellation handles and retirement handling. Implement Paper and Folia adapters behind capability probes.
@@ -58,7 +58,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-CORE-002 — Implement bounded ingestion and configuration
   - Priority: P0
-  - Status: TODO
+  - Status: REVIEW
   - Module: Core
   - Description: Implement bounded ingestion and configuration.
   - Technical implementation: Validate capacities, intervals and shutdown deadlines. Use fixed-size ingress, immutable observations and counters for overflow and unavailable collectors.
@@ -70,7 +70,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-SECURITY-001 — Add permissions and evidence redaction
   - Priority: P0
-  - Status: TODO
+  - Status: REVIEW
   - Module: Security
   - Description: Add permissions and evidence redaction.
   - Technical implementation: Gate commands by role and sanitize credentials, webhook URLs and sensitive attributes before data reaches durable sinks.
@@ -82,7 +82,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-TEST-001 — Define supported builds and overhead budgets
   - Priority: P0
-  - Status: TODO
+  - Status: IN_PROGRESS
   - Module: QA
   - Description: Define supported builds and overhead budgets.
   - Technical implementation: Record exact JDK and server builds, hardware, workload, tick p95/p99, allocation, CPU and heap budgets against a disabled-plugin baseline.
@@ -94,7 +94,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-BUILD-001 — Generate build provenance and operator commands
   - Priority: P1
-  - Status: TODO
+  - Status: REVIEW
   - Module: Build
   - Description: Generate build provenance and operator commands.
   - Technical implementation: Generate resource metadata with Gradle inputs, read it via version and info commands, and expose unknown values explicitly.
@@ -111,7 +111,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-METRICS-001 — Collect bounded tick and uptime samples
   - Priority: P0
-  - Status: TODO
+  - Status: REVIEW
   - Module: Metrics
   - Description: Collect bounded tick and uptime samples.
   - Technical implementation: Read supported TPS windows and MSPT, record tick spike thresholds, online count and uptime. Include units, timestamp and capability flags.
@@ -123,7 +123,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-METRICS-002 — Sample loaded chunks and entities safely
   - Priority: P1
-  - Status: TODO
+  - Status: IN_PROGRESS
   - Module: World metrics
   - Description: Sample loaded chunks and entities safely.
   - Technical implementation: Collect per-world and supported per-region counts with a sampling budget, partial-result marks and deferred aggregation.
@@ -140,7 +140,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-METRICS-003 — Sample JVM and host resource counters
   - Priority: P0
-  - Status: TODO
+  - Status: IN_PROGRESS
   - Module: JVM metrics
   - Description: Sample JVM and host resource counters.
   - Technical implementation: Read CPU, heap/nonheap, GC count and time, available pause events, disk and host I/O off tick threads. Label counter resets and unsupported providers.
@@ -157,7 +157,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-PLUGIN-001 — Capture bounded exception events
   - Priority: P0
-  - Status: TODO
+  - Status: IN_PROGRESS
   - Module: Plugin faults
   - Description: Capture bounded exception events.
   - Technical implementation: Hook supported logs and fingerprint normalized exceptions. Cap frames, cause depth and cardinality and avoid recursive logging.
@@ -169,7 +169,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-PLUGIN-002 — Resolve ownership with provenance
   - Priority: P1
-  - Status: TODO
+  - Status: IN_PROGRESS
   - Module: Plugin faults
   - Description: Resolve ownership with provenance.
   - Technical implementation: Prefer loaded-code ownership and code source, compare package mappings and record shared-library ambiguity.
@@ -186,7 +186,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-PLUGIN-003 — Measure supported task and event hooks
   - Priority: P1
-  - Status: TODO
+  - Status: BLOCKED
   - Module: Plugin faults
   - Description: Measure supported task and event hooks.
   - Technical implementation: Capture sampled monotonic durations with ownership, duration budget and instrumentation coverage flags.
@@ -203,7 +203,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-NETWORK-001 — Collect latency and connection evidence
   - Priority: P1
-  - Status: TODO
+  - Status: REVIEW
   - Module: Network
   - Description: Collect latency and connection evidence.
   - Technical implementation: Sample ping on owning schedulers, compute median and p95, classify disconnects and connection timeouts using supported source fields.
@@ -215,7 +215,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-NETWORK-002 — Evaluate packet signal sources
   - Priority: P3
-  - Status: TODO
+  - Status: IN_PROGRESS
   - Module: Network
   - Description: Evaluate packet signal sources.
   - Technical implementation: Prototype supported proxy counters with the source and direction and validate any loss denominator under controlled packet loss.
@@ -232,7 +232,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-DISCORD-001 — Deliver bounded asynchronous webhook notifications
   - Priority: P0
-  - Status: TODO
+  - Status: IN_PROGRESS
   - Module: Alerts
   - Description: Deliver bounded asynchronous webhook notifications.
   - Technical implementation: Implement request timeouts, delivery queue, bounded retries, Retry-After, grouping and cooldown. Disable automatic mentions and redact destinations.
@@ -249,7 +249,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-INCIDENT-001 — Record incident onset, evidence and recovery
   - Priority: P0
-  - Status: TODO
+  - Status: REVIEW
   - Module: Incidents
   - Description: Record incident onset, evidence and recovery.
   - Technical implementation: Implement opening and resolving from consecutive windows, category and severity rules, timeline evidence and bounded pre/post samples.
@@ -266,7 +266,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-CRASH-001 — Observe external process exit and readiness
   - Priority: P1
-  - Status: TODO
+  - Status: REVIEW
   - Module: Watchdog
   - Description: Observe external process exit and readiness.
   - Technical implementation: Track process generation, exit state, log evidence and readiness. Persist state and classify graceful shutdown, OOM/watchdog evidence and loops.
@@ -278,7 +278,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-CRASH-002 — Integrate opt-in restart policy
   - Priority: P2
-  - Status: TODO
+  - Status: IN_PROGRESS
   - Module: Watchdog
   - Description: Integrate opt-in restart policy.
   - Technical implementation: Delegate to a scoped service manager and enforce restart backoff, limits and maintenance suppression.
@@ -295,7 +295,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-DIAG-001 — Correlate incidents with historical evidence
   - Priority: P1
-  - Status: TODO
+  - Status: REVIEW
   - Module: Diagnostics
   - Description: Correlate incidents with historical evidence.
   - Technical implementation: Compare baseline windows across tick, JVM and fault metrics, incorporate supported network and scheduler evidence, and label confidence with provenance.
@@ -307,7 +307,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-DIAG-002 — Integrate opt-in Spark and JFR evidence
   - Priority: P2
-  - Status: TODO
+  - Status: REVIEW
   - Module: Diagnostics
   - Description: Integrate opt-in Spark and JFR evidence.
   - Technical implementation: Import supported profile summaries and approved JFR events with sampling windows, capture limits and profiling metadata.
@@ -319,7 +319,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-DIAG-003 — Evaluate JVM instrumentation and leak signals
   - Priority: P3
-  - Status: TODO
+  - Status: IN_PROGRESS
   - Module: Diagnostics
   - Description: Evaluate JVM instrumentation and leak signals.
   - Technical implementation: Compare Byte Buddy, ASM and runtime instrumentation against Spark/JFR. Design a scoped, optional hook only after compatibility and overhead review.
@@ -336,7 +336,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-FOLIA-002 — Pass Paper and Folia compatibility gates
   - Priority: P0
-  - Status: TODO
+  - Status: BLOCKED
   - Module: Platform
   - Description: Pass Paper and Folia compatibility gates.
   - Technical implementation: Validate scheduler ownership, asynchronous boundaries, collector quality and shutdown on the published test matrix before declaring Folia support.
@@ -353,7 +353,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-STORAGE-001 — Implement local SQLite history
   - Priority: P0
-  - Status: TODO
+  - Status: REVIEW
   - Module: Storage
   - Description: Implement local SQLite history.
   - Technical implementation: Add numbered migrations, single writer, bounded transactions, idempotent event IDs, paginated reads and explicit degraded state.
@@ -365,7 +365,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-STORAGE-002 — Implement retention, export and restore
   - Priority: P1
-  - Status: TODO
+  - Status: REVIEW
   - Module: Storage
   - Description: Implement retention, export and restore.
   - Technical implementation: Prune rows in short batches, export redacted paginated records, and document and test a consistent backup/restore workflow.
@@ -377,7 +377,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-TEST-002 — Run failure and overhead regression gates
   - Priority: P0
-  - Status: TODO
+  - Status: IN_PROGRESS
   - Module: QA
   - Description: Run failure and overhead regression gates.
   - Technical implementation: Exercise storage and delivery faults, high metrics cardinality, exception bursts, leak soak and shutdown; track collection loss and tick overhead.
@@ -394,7 +394,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-CLOUD-001 — Add isolated multi-server ingestion and query API
   - Priority: P2
-  - Status: TODO
+  - Status: REVIEW
   - Module: Cloud
   - Description: Add isolated multi-server ingestion and query API.
   - Technical implementation: Use scoped server tokens, tenant-scoped PostgreSQL records, idempotent batch ingest and paginated REST reads.
@@ -406,7 +406,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-DASHBOARD-001 — Expose multi-server metrics and incident history
   - Priority: P2
-  - Status: TODO
+  - Status: REVIEW
   - Module: Dashboard
   - Description: Expose multi-server metrics and incident history.
   - Technical implementation: Build server overview, comparable time-series, incident timelines and configurable rules over the authorized API.
@@ -423,7 +423,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
 
 - [ ] SP-ENTERPRISE-001 — Pilot hosting-provider onboarding
   - Priority: P3
-  - Status: TODO
+  - Status: REVIEW
   - Module: Enterprise
   - Description: Pilot hosting-provider onboarding.
   - Technical implementation: Define fleet bootstrap, role delegation, audit events, integration boundaries and support procedures.

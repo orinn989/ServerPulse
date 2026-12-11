@@ -1,0 +1,34 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #111920; color: #eaf1f6; }
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+header { background: #19252e; border-bottom: 1px solid #334655; }
+header .wrap { display: flex; align-items: baseline; gap: 16px; padding: 17px 0; }
+header strong { font-size: 1.4rem; }
+header span, .dim, #notice { color: #aec2d0; }
+.wrap { width: min(1100px, calc(100% - 32px)); margin-inline: auto; }
+main { padding: 30px 0 38px; }
+.panel { background: #1a2731; border: 1px solid #344857; border-radius: 12px; padding: 18px; }
+#login { max-width: 570px; }
+h1, h2 { margin: 0 0 12px; letter-spacing: -.02em; }
+h1 { font-size: 1.65rem; }
+h2 { font-size: 1.15rem; }
+label { display: block; margin-bottom: 4px; font-size: .9rem; }
+input, select, button { min-height: 42px; border-radius: 7px; padding: 7px 12px; font: inherit; }
+input, select { border: 1px solid #4b6071; background: #111920; color: inherit; }
+input { flex: 1; min-width: 0; }
+button { background: #82ddc7; border: 1px solid transparent; color: #09241d; font-weight: 650; cursor: pointer; }
+button.secondary { background: transparent; color: #d9e7ee; border-color: #4b6071; }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #f9b868; outline-offset: 2px; }
+.control-row, .toolbar, .section-head { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.section-head { align-items: center; justify-content: space-between; }
+.section-head h2 { margin: 0; }
+.toolbar, .metrics, #dashboard > .panel { margin-bottom: 14px; }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.metrics strong { display: block; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+canvas { width: 100%; height: 230px; display: block; margin: 12px 0; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; white-space: nowrap; }
+th, td { padding: 9px; border-bottom: 1px solid #334655; text-align: left; }
+th { color: #aec2d0; font-size: .9rem; }
+@media (max-width: 620px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
