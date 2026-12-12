@@ -4,7 +4,7 @@ project: ServerPulse
 author: Simple
 version: 1.0
 status: Draft
-last_updated: 2026-12-11
+last_updated: 2026-12-12
 ---
 
 # Development Tasks
@@ -42,7 +42,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
   - Acceptance criteria: Clean checkout builds a JAR that loads and stops on the selected Paper version.
   - Testing requirements: CI build plus Paper smoke test.
   - Estimated complexity: M
-  - Notes: Record validation evidence against the declared platform matrix.
+  - Notes: The Java 21 build passed in [GitHub Actions](CURRENT_STATUS.md#github-actions-verification). Keep in REVIEW until the selected Paper build passes the full [smoke test](TESTING_STRATEGY.md#reproduce-the-gates), including readiness and clean shutdown.
 
 - [ ] SP-FOLIA-001 — Add scheduler ownership contracts
   - Priority: P0
@@ -344,7 +344,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
   - Acceptance criteria: All required scenarios pass with no ownership errors.
   - Testing requirements: Stress region movement, world unload and failing sinks.
   - Estimated complexity: L
-  - Notes: Record validation evidence against the declared platform matrix.
+  - Notes: Run the separate Folia QA artifact on a recorded Folia build and capture region movement, entity retirement, world unload and shutdown results. The [preview CI run](CURRENT_STATUS.md#github-actions-verification) covers the Gradle build and automated tests.
 
 Expected output: Pass Paper and Folia compatibility gates.
 Definition of done: Pass the acceptance and testing requirements for each listed task and record the result.
@@ -402,7 +402,7 @@ Definition of done: Pass the acceptance and testing requirements for each listed
   - Acceptance criteria: Tenant boundaries hold and replay preserves event counts.
   - Testing requirements: Test tenant crossover, token rotation and partial batch retries.
   - Estimated complexity: XL
-  - Notes: Record validation evidence against the declared platform matrix.
+  - Notes: The [preview CI workflow](CURRENT_STATUS.md#github-actions-verification) enables the PostgreSQL fixture for tenant isolation, idempotent replay and rejection of rotated keys. Add an end-to-end test that drops the acknowledgment after PostgreSQL commits and checks that replay leaves event counts unchanged.
 
 - [ ] SP-DASHBOARD-001 — Expose multi-server metrics and incident history
   - Priority: P2

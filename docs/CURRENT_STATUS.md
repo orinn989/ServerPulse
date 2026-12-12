@@ -4,7 +4,7 @@ project: ServerPulse
 author: Simple
 version: 1.0
 status: Draft
-last_updated: 2026-12-11
+last_updated: 2026-12-12
 ---
 
 # Current Status
@@ -28,6 +28,11 @@ The repository contains Java 21 source, a Gradle Wrapper, Paper plugin metadata,
 | Packet-loss and deeper instrumentation | Research | Documented source and validation requirements in [Research Findings](RESEARCH_FINDINGS.md) |
 
 Run [Testing Strategy](TESTING_STRATEGY.md) before declaring platform compatibility or measured overhead targets. See [Development Tasks](DEVELOPMENT_TASKS.md) for remaining gates.
+
+## GitHub Actions verification
+
+- On 2026-12-11 UTC, the [Build workflow](https://github.com/orinn989/ServerPulse/actions/runs/48803239197) passed `Build and test` for preview commit `9e56569` on `main`. The workflow runs the Java 21 Gradle build with a disposable PostgreSQL 17 service and enables the PostgreSQL integration test.
+- Paper runtime acceptance still requires a complete startup, readiness heartbeat, command, export, backup and shutdown run on the selected Paper build. Folia multi-region scheduler validation and overhead measurements remain open. Follow the [runtime and performance procedures](TESTING_STRATEGY.md#reproduce-the-gates).
 
 ## Verification in the development environment
 
